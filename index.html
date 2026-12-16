@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14110F">
+  <title>Your Private Film Gallery | আয়না ঘর Studio</title>
+  <meta name="description" content="Your memories, beautifully captured and preserved. Explore private films from weddings, birthdays, anniversaries, family celebrations, cultural programmes, corporate events and more by আয়না ঘর Studio.">
+  <link rel="canonical" href="https://aynaghor-hdb.github.io/share/">
+
+  <!-- Static social metadata. Keep these in the initial HTML for WhatsApp crawlers. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="আয়না ঘর Studio">
+  <meta property="og:title" content="Your Private Film Gallery | আয়না ঘর Studio">
+  <meta property="og:description" content="Your memories, beautifully captured and preserved. Explore private films from weddings, birthdays, anniversaries, family celebrations, cultural programmes, corporate events and more.">
+  <meta property="og:url" content="https://aynaghor-hdb.github.io/share/">
+  <meta property="og:image" content="https://aynaghor-hdb.github.io/share/cdn_images/images/%E0%A6%86%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%20%E0%A6%98%E0%A6%B0_%20Your%20Private%20Film%20Gallery.png">
+  <meta property="og:image:secure_url" content="https://aynaghor-hdb.github.io/share/cdn_images/images/%E0%A6%86%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%20%E0%A6%98%E0%A6%B0_%20Your%20Private%20Film%20Gallery.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="আয়না ঘর Studio — a cinematic multi-event film gallery featuring weddings, birthdays, family celebrations, cultural programmes and corporate events.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your Private Film Gallery | আয়না ঘর Studio">
+  <meta name="twitter:description" content="Your memories, beautifully captured and preserved — weddings, birthdays, family celebrations, cultural programmes, corporate events and more.">
+  <meta name="twitter:image" content="https://aynaghor-hdb.github.io/share/cdn_images/images/%E0%A6%86%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%20%E0%A6%98%E0%A6%B0_%20Your%20Private%20Film%20Gallery.png">
+  <meta name="twitter:image:alt" content="আয়না ঘর Studio — a cinematic multi-event film gallery featuring weddings, birthdays, family celebrations, cultural programmes and corporate events.">
+
+  <style>
+    :root { color-scheme: dark; --gold:#D4AF37; --cream:#FAF6F0; --dark:#14110F; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:radial-gradient(circle at 50% 15%,#332719 0,#1a1511 38%,var(--dark) 78%); color:var(--cream); font-family:Arial,system-ui,sans-serif; }
+    .card { width:min(100%,430px); padding:34px 26px; text-align:center; border:1px solid rgba(212,175,55,.24); border-radius:26px; background:rgba(20,17,15,.88); box-shadow:0 24px 80px #0009; }
+    .mark { width:62px;height:62px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid #d4af3766;border-radius:19px;color:var(--gold);font-size:28px; }
+    h1 { margin:0 0 8px; font-size:22px; letter-spacing:.01em; }
+    p { margin:0 auto 22px; max-width:310px; color:#b8ada1; font-size:14px; line-height:1.6; }
+    .loader { width:25px;height:25px;margin:0 auto 20px;border:2px solid #d4af3740;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    a { display:inline-block;padding:13px 20px;border-radius:13px;background:var(--gold);color:#14110f;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.07em;text-transform:uppercase; }
+    .brand { margin-top:22px;color:#796d5d;font-size:10px;letter-spacing:.18em;text-transform:uppercase; }
+    .error { color:#fca5a5; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">▶</div>
+    <h1>আয়না ঘর Studio</h1>
+    <div class="loader" id="loader" aria-hidden="true"></div>
+    <p id="status">Opening your private film gallery…</p>
+    <a id="open-link" href="https://aynaghor.free.nf/library.html">Open Client Gallery</a>
+    <div class="brand">Your Memories, Beautifully Told</div>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const clientId = (params.get('clientId') || '').trim();
+      const videoId = (params.get('vid') || '').trim();
+      const status = document.getElementById('status');
+      const openLink = document.getElementById('open-link');
+      const loader = document.getElementById('loader');
+      const safeId = /^[A-Za-z0-9_-]{1,80}$/;
+      if (!safeId.test(clientId)) {
+        loader.style.display = 'none';
+        status.className = 'error';
+        status.textContent = 'The client link is incomplete or invalid. Please request a fresh gallery link from আয়না ঘর Studio.';
+        openLink.href = 'https://aynaghor.free.nf/';
+        openLink.textContent = 'Visit Studio Website';
+        return;
+      }
+      if (videoId && !safeId.test(videoId)) {
+        loader.style.display = 'none';
+        status.className = 'error';
+        status.textContent = 'This film link is invalid. Please request a fresh link from আয়না ঘর Studio.';
+        return;
+      }
+      const destination = new URL('https://aynaghor.free.nf/library.html');
+      destination.searchParams.set('clientId', clientId);
+      if (videoId) destination.searchParams.set('vid', videoId);
+      openLink.href = destination.toString();
+      // Browsers navigate to the existing client portal. Link-preview crawlers read static OG tags above.
+      window.setTimeout(() => window.location.replace(destination.toString()), 180);
+    })();
+  </script>
+</body>
+</html>
