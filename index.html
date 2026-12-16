@@ -49,9 +49,10 @@
     <h1>আয়না ঘর Studio</h1>
     <div class="loader" id="loader" aria-hidden="true"></div>
     <p id="status">Opening your private film gallery…</p>
-    <a id="open-link" href="https://aynaghor.free.nf/library.html">Open Client Gallery</a>
+    <a id="open-link" href="https://aynaghor.free.nf/library.html">Continue to your gallery</a>
     <div class="brand">Your Memories, Beautifully Told</div>
   </main>
+  <noscript><p class="error">JavaScript is required to open this client-specific gallery. Please use the button above.</p></noscript>
   <script>
     (() => {
       const params = new URLSearchParams(window.location.search);
@@ -80,7 +81,7 @@
       if (videoId) destination.searchParams.set('vid', videoId);
       openLink.href = destination.toString();
       // Browsers navigate to the existing client portal. Link-preview crawlers read static OG tags above.
-      window.setTimeout(() => window.location.replace(destination.toString()), 180);
+      window.setTimeout(() => window.location.replace(destination.toString()), 350);
     })();
   </script>
 </body>
